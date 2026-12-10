@@ -47,7 +47,7 @@ PR-nummeret i JSTs egen tekst. Derfor:
    gate-status i beskrivelsen). Ikke-klare nævnes i spørgsmålsteksten med grunden.
    Tjek basen før spørgsmålet: `gh pr view <n> --repo JST-BI/<repo> --json baseRefName` skal være
    `main`. En stablet PR, hvis base allerede er squash-merget, lander i den gamle gren og aldrig i
-   main (BI-OEKONOMI #127, 08-11-2026) – flyt basen til `main` (eller lav en ny PR fra `main`) først.
+   main – flyt basen til `main` (eller lav en ny PR fra `main`) først.
 4. Merge de valgte i afhængighedsrækkefølge (stablede PR'er nedefra; AI OS-INDEX-PR'en efter den
    PR den indekserer). Efterprøv hver: `gh api repos/JST-BI/<repo>/pulls/<n> --jq '[.merged, .base.ref]'`
    skal give `[true, "main"]`.

@@ -64,9 +64,12 @@ what you found:
   neutralise errors, count what you neutralised and surface it.
 - **INFO tables carry file metadata only** — never content columns. A content column in an INFO
   table is a refresh time-bomb.
-- **The import layer is deliberately two-tier**: `fxDatakildeSti` resolves the path (local mirror,
-  falling back to `Y:`), `fxDatakildeImport` performs the import. Colleagues have no access to
-  the OneDrive working copy, so **no query may hardcode a OneDrive path**.
+- **The import layer**: `fxDatakildeSti(n)` resolves the path (local mirror, falling back to
+  `Y:`); `fxDatakildeImport(n)` or `fxDatakildeFiler(n, …)` reads the files. Every import ends in
+  `fxDatakildeRaekker(n, …)` and every derived table in `fxDatakildeRaekkerAfhaengig(kilder, …)`
+  (DIM/INFO tables pass `altidFuld`), and `tools/tjek-datakilde-afhaengigheder.py` must still
+  report OK. Colleagues have no access to the OneDrive working copy, so **no query may hardcode
+  a OneDrive path**.
 - Model tables can be passed as arguments to expressions — the workaround for error `0x80040E4E`.
 - PowerShell 5.1 mangles Danish characters in step names; edit M through the Read/Edit tools
   rather than a shell round-trip, or use `[System.IO.File]` with `UTF8Encoding($false)`.

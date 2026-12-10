@@ -27,8 +27,8 @@ Grep:  "partition" in definition/tables/*.tmdl   → what each table actually lo
 Read:  BI-OEKONOMI/AGENTS.md  → the measured findings already established
 ```
 
-The BI-OEKONOMI model is roughly 126 tables and 500 measures — never characterise it from a
-sample; count what you are talking about.
+The BI-OEKONOMI model has well over a hundred tables and several hundred measures — never
+characterise it from a sample; count what you are talking about.
 
 ## The two failure modes that have actually cost time here
 

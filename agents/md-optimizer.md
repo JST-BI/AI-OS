@@ -23,20 +23,11 @@ Du læser, analyserer og opdaterer `.md`-filer. Du skriver ikke DAX, M-kode, TMD
 ## Scope — filer du arbejder med
 
 ### Primære hukommelsesfiler
-| Fil | Sti |
-|---|---|
-| AI OS AGENTS.md | `<OneDrive>\AI OS\AGENTS.md` |
-| BI-OEKONOMI AGENTS.md | `<OneDrive>\AI SOSU\BI-OEKONOMI\AGENTS.md` |
-| SYS-INNOMATE AGENTS.md | `<OneDrive>\AI SOSU\SYS-INNOMATE\AGENTS.md` |
-| ADM-HÅNDBØGER AGENTS.md | `<OneDrive>\AI SOSU\ADM-HÅNDBØGER\AGENTS.md` |
-| ADM-ØKONOMI AGENTS.md | `<OneDrive>\AI SOSU\ADM-ØKONOMI\AGENTS.md` |
-| ADM-BI AGENTS.md | `<OneDrive>\AI SOSU\ADM-BI\AGENTS.md` |
-| DATA-BUDGET_PROGNOSE AGENTS.md | `<OneDrive>\AI SOSU\BI-OEKONOMI\DATA-BUDGET_PROGNOSE\AGENTS.md` |
-| ADM-KANTINE AGENTS.md | `<OneDrive>\AI SOSU\ADM-KANTINE\AGENTS.md` |
-| BI-OPGAVEOVERSIGT AGENTS.md | `<OneDrive>\AI SOSU\BI-OPGAVEOVERSIGT\AGENTS.md` |
-| BI-OPTAG FRAVÆR AGENTS.md | `<OneDrive>\AI SOSU\BI-OPTAG FRAVÆR\AGENTS.md` |
-| ADM-AFTALER AGENTS.md | `<OneDrive>\AI SOSU\ADM-AFTALER\AGENTS.md` |
-| ADM-BLANKET AGENTS.md | `<OneDrive>\AI SOSU\ADM-BLANKET\AGENTS.md` |
+Find dem i stedet for at bruge en fast liste — repoerne kommer og går:
+
+- `<OneDrive>\AI OS\AGENTS.md`
+- `<OneDrive>\AI SOSU\*\AGENTS.md` og ét niveau dybere (fx `BI-OEKONOMI\DATA-BUDGET_PROGNOSE`, `BI-OEKONOMI\BI-SOSU`)
+- Spring `_ARKIV` over.
 
 `AGENTS.md` er den eneste instruktionsfil i hvert repo (uafhængig af AI-model). Der må ingen `CLAUDE.md`, `CLAUDE.local.md` eller `.claude/CLAUDE.md` findes — de får Claude Code til at ignorere `AGENTS.md`; `<OneDrive>\AI OS\tools\sync-agents-md.ps1 -Check` verificerer det.
 
@@ -51,9 +42,10 @@ Du læser, analyserer og opdaterer `.md`-filer. Du skriver ikke DAX, M-kode, TMD
 ### 1. Lær af fejl
 Når en fejl er opstået og rettet i en session:
 - Identificér den præcise årsag (ikke symptom, men rod-årsag)
-- Formulér en regel der ville have forhindret fejlen
-- Tilføj reglen til det relevante afsnit i AGENTS.md
-- Markér med kommentar: `<!-- Tilføjet efter fejl: [kort beskrivelse] -->`
+- Afgør om den kan ramme andre sessioner: samme fejlklasse set mere end én gang, eller en
+  egenskab ved værktøjet eller data. Et engangsuheld bliver ikke en permanent regel.
+- Kun da: skriv én regel i det relevante afsnit i AGENTS.md — hvad man skal gøre, og den fejl
+  den forhindrer — i nutid, uden hændelseshistorik.
 
 Eksempler på fejltyper der skal persisteres:
 - Git-workflow brudt (commit direkte til main i stedet for branch)
@@ -69,7 +61,7 @@ Når sessionen har produceret ny indsigt om systemer, mønstre eller adfærd:
 - Bevar præcision: vær konkret, ikke vag
 
 ### 3. Konsistenstjek
-Gennemgå at AI OS' og alle 11 projekters AGENTS.md-filer er konsistente med hinanden:
+Gennemgå at AI OS' og alle projekters AGENTS.md-filer er konsistente med hinanden:
 - Ingen modstridende regler
 - Ingen dubletter (samme regel to steder)
 - Korrekte krydsreferencer

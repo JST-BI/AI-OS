@@ -32,7 +32,7 @@ Gå hvert punkt igennem eksplicit. Et punkt der ikke kan afkræftes med data er 
 5. **Retention vs. gennemførselsgrad.** Diskonteres gennemførsel to gange? Hvis retention allerede er bagt ind (fx `Prognose_AntalElever` ved MaxTp), må gennemførselsgrad ikke ganges på igen. Tæl rabatten præcis én gang end-to-end.
 6. **Måling-før-merge (HÅRD).** Er det resulterende tal verificeret i PBI mod et kendt facit PÅ BRANCH? Et forslag uden et før/efter-tal mod facit er pr. definition NO-GO. "Det ser rigtigt ud i koden" tæller ikke.
 
-Yderligere hygiejne (afvis ved brud): ikke-ASCII i DAX `VAR`-navne; blokkommentarer (`/* */`) i TMDL-objekter; filer skrevet som andet end UTF-8 uden BOM. Se hukommelsens tech-gotchas.
+Yderligere hygiejne (afvis ved brud): ikke-ASCII i DAX `VAR`-navne; blokkommentarer (`/* */`) i TMDL-objekter; filer skrevet som andet end UTF-8 uden BOM. Se `BI-OEKONOMI/AGENTS.md` → "TMDL-syntaks" og "Encoding".
 
 ---
 

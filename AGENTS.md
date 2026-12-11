@@ -106,6 +106,9 @@ Læs Git-filnavne maskinelt med NUL-separeret output (`git ls-files -z`) og UTF-
 Det forhindrer, at Gits citerede/oktale visning af danske filnavne behandles som ugyldige Windows-stier.
 `Y:` er en pr.-logon-mapping der kan falde ud midt i en session; `Test-Path` på UNC-stien vækker
 den.
+Tabeller til mail lægges på udklipsholderen som HTML-tabel med inline-styles, og alle ikke-ASCII
+tegn skrives som `&#NNN;` før `Set-Clipboard -AsHtml`. Windows PowerShell 5.1 regner fragment-offsets
+forkert med æøå, så Outlook viser "m宥der"; terminalens markdown-tabeller bliver til stregtegn (JST 11-12-2026).
 
 ## Instruktionsfiler — én fil, uafhængig af AI-model
 
